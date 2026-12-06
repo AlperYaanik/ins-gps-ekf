@@ -1,5 +1,17 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import importlib
+import sys
+from pathlib import Path
+
+# Make the local module discoverable whether this script is run from the
+# project root or from another working directory.
+SCRIPT_DIR = Path(__file__).resolve().parent
+for module_dir in (SCRIPT_DIR, SCRIPT_DIR.parent):
+    if str(module_dir) not in sys.path:
+        sys.path.insert(0, str(module_dir))
+
+kalman_1d = importlib.import_module("kf").kalman_1d
 
 rng = np.random.default_rng(42)
 
@@ -28,40 +40,7 @@ for i in range(1, HEATER_OFF_TIME):
 for i in range(HEATER_OFF_TIME,len(t)):
     temperature[i] = temperature[i-1] + TEMP_SIGMA * rng.normal()
     temperature_measurement[i] = temperature[i] + NOISE_SIGMA * rng.normal()
-   
-def kalman_1d(z,u,Q,R,x0,p0):
-  
 
-
-
-    P_est = np.zeros(len(z))
-    P_est[0] = p0
-    
-    x_est = np.zeros(len(z)) 
-    x_est[0] = x0    
-    x_pred = np.zeros(len(z))
-    x_pred[0] = x0
-
-    P_pred = np.zeros(len(z))
-    P_pred[0] = p0
-
-    K_est = np.zeros(len(z))
-    K_est[0] = P_pred[0]/(P_pred[0]+R) 
-
-    for i in range(1,len(z)):
-        
-        x_pred[i]= x_est[i-1] + u
-        P_pred[i] = P_est[i -1] + Q
-        
-        K_est[i] = P_pred[i]/ (P_pred[i] + R)
-       
-        x_est[i]= x_pred[i] + K_est[i] * (z[i]- x_pred[i])
-        P_est[i] = (1-K_est[i])*P_pred[i]
-       
-
-        
-
-    return x_est,P_est,K_est
 
 x_small,P_small,K_small=kalman_1d(temperature_measurement,HEATING_RATE*DT,Q*0.01,R,temperature_measurement[0],R)
 x_true,P_true,K_true=kalman_1d(temperature_measurement,HEATING_RATE*DT,Q,R,temperature_measurement[0],R)
