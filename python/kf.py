@@ -1,9 +1,7 @@
-   
+import numpy as np   
+
 def kalman_1d(z,u,Q,R,x0,p0):
   
-
-
-
     P_est = np.zeros(len(z))
     P_est[0] = p0
     
