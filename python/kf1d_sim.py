@@ -47,7 +47,7 @@ x_large,P_large, K_large = kalman_1d(temperature_measurement,u,Q*100,R,temperatu
 # --- 1-state filters (estimates temperature still and heating rate together) ---
 P0 = np.diag([R, 1.0])
 X0 = np.array([[temperature_measurement[0]],[0.0]])
-Q_CV = np.diag([TEMP_SIGMA **2 , 1e-5])
+Q_CV = np.diag([TEMP_SIGMA **2 , 1e-3])
 x_cv = kalman_cv(temperature_measurement,DT,Q_CV,R,X0,P0)
 
 
