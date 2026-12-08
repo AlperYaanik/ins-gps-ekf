@@ -4,3 +4,5 @@ build/
 *.bin
 __pycache__/
 .venv/
+*.d
+*.map

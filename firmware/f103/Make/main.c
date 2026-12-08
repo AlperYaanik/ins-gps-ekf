@@ -45,9 +45,19 @@ typedef struct {
 
 
 void i2c1_init(void)
-{
-    GPIOB->CRL |= (0b11111111<<24)  // Configure low level registers, Alternate Function Output Open-Drain CNF1=1 CNF0=1 MODE[0:1] = 1 1
-    RCC->APB1ENR |= (1u << 21); //Select I2C1 Alternate Function 
+{   
+    GPIOB->CRL &= ~(0xFFu<<24);  
+    GPIOB->CRL |= (0xFFu<<24); // Configure low level registers, Alternate Function Output Open-Drain CNF1=1 CNF0=1 MODE[0:1] = 1 1
+
+    I2C1 -> CR1 &= ~(1u); //Peripheral Enable 
+    I2C1 -> CR2 &= ~(1u<<3);  // FREQ[5:0] = 0b001000
+    I2C1 -> CCR &= ~(0x28u); // CCR = 40  ->  40 * 1/8MHZ = 5000ns
+    I2C1 -> TRISE &= ~(0b1001); // TRISE = FREQ + T_pclk1 = 8 + 1 = 9 
+
+    I2C1 -> CR1 |= (1u); //Peripheral Enable 
+    I2C1 -> CR2 |= (1u<<4);  // FREQ[5:0] = 0b001000
+    I2C1 -> CCR |= ((0b1111<<8) | (1u<<2)); // CCR = 40  ->  40 * 1/8MHZ = 5000ns
+    I2C1 -> TRISE |= (0b1001); // TRISE = FREQ + T_pclk1 = 8 + 1 = 9 
 }
 
 
@@ -57,8 +67,8 @@ void i2c1_init(void)
 
 void SystemInit(void)
 {
-    I2C1 -> CR2 |= (1u<<4);  // FREQ[5:0] = 0b001000
-    I2C1 -> CCR |= ((0b1111<<8) | (1u<<2)) // CCR = 40  ->  40 * 1/8MHZ = 5000ns 
+    RCC ->APB1ENR &= ~(1u<<21);
+    RCC->APB1ENR |= (1u << 21); //I2C1 Clock Enable
 }
 int main(void)
 {
