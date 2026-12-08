@@ -1,0 +1,67 @@
+#include <stdint.h>
+
+typedef struct {
+    volatile uint32_t CR; //0x00
+    volatile uint32_t CFGR; // 0x04
+    volatile uint32_t CIR; //0x08
+    volatile uint32_t APB2RSTR; // 0x0C
+    volatile uint32_t APB1RSTR; // 0X10
+    volatile uint32_t AHBENR; // 0x14
+    volatile uint32_t APB2ENR; // 0x18
+    volatile uint32_t APB1ENR; // 0x1C
+    volatile uint32_t BDCR; // 0x20
+    volatile uint32_t CSR; // 0x24
+    volatile uint32_t AHBRSTR; // 0x28
+    volatile uint32_t CFGR2; // 0x2C
+} RCC_t;
+
+typedef struct {
+    volatile uint32_t CRL; // 0x00
+    volatile uint32_t CRH; // 0x04
+    volatile uint32_t IDR; // 0x08
+    volatile uint32_t ODR; // 0x0C 
+    volatile uint32_t BSRR; // 0x10
+    volatile uint32_t BRR; // 0x14
+    volatile uint32_t LCKR; // 0x18 
+} GPIO_t;
+
+typedef struct {
+    volatile uint32_t CR1; // 0x00
+    volatile uint32_t CR2; // 0x04
+    volatile uint32_t OAR1; // 0x08
+    volatile uint32_t OAR2; // 0x0C
+    volatile uint32_t DR; // 0x10
+    volatile uint32_t SR1; // 0x14
+    volatile uint32_t SR2; // 0x18
+    volatile uint32_t CCR; // 0x1C
+    volatile uint32_t TRISE; // 0x20
+} I2C_t;
+
+#define GPIOB ((GPIO_t *)0x40010C00u)
+#define GPIOC ((GPIO_t *)0x40011000u)
+#define RCC ((RCC_t *)0x40021000u)
+#define I2C1 ((I2C_t *)0x40005400u)
+
+
+
+void i2c1_init(void)
+{
+    GPIOB->CRL |= (0b11111111<<24)  // Configure low level registers, Alternate Function Output Open-Drain CNF1=1 CNF0=1 MODE[0:1] = 1 1
+    RCC->APB1ENR |= (1u << 21); //Select I2C1 Alternate Function 
+}
+
+
+
+
+
+
+void SystemInit(void)
+{
+    I2C1 -> CR2 |= (1u<<4);  // FREQ[5:0] = 0b001000
+    I2C1 -> CCR |= ((0b1111<<8) | (1u<<2)) // CCR = 40  ->  40 * 1/8MHZ = 5000ns 
+}
+int main(void)
+{
+    while (1) {
+    }
+}
