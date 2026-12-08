@@ -1,8 +1,8 @@
-|  | 1.3 (Single State) | 1.5 (Constant Velocity) | 1.7 (Angle + Derivation)|
+|  | 1.3 (Single State) | 1.5 (Constant Velocity) | 1.7 (Angle + Bias)|
 |---|---|---|---|
 | State x (filter estimates) | [T] | [T,r] | [θ, b] |
-| Input u (measurement, continues states) | 0.1 (given) | none | gyroscpoe ω |
-| Measurement z (calibrates)| termometer | termometer | angle reference |
+| Input u (measurement, continues states) | 0.1 (given) | none | gyroscope ω |
+| Measurement z (calibrates)| thermometer | thermometer | angle reference |
 | F | 1 | [[1,dt],[0,1]] | [[1,-dt],[0,1]] |
 | B | 1 | none | [[dt],[0]] |
 | H | 1 | [1,0] | [1,0] |
