@@ -12,7 +12,7 @@ BIAS0 = 0.01 # °/s
 NOISE_SIGMA = 0.05 # °/s
 RW_SIGMA = 0.002 # °/s/√s
 N = int(T_END * FS)
-Z_SIGMA = 0.3 # °
+Z_SIGMA = 1.0 # °
 R = Z_SIGMA ** 2
 Q = np.diag([(NOISE_SIGMA * DT) ** 2, (RW_SIGMA ** 2) * DT])
 

@@ -13,8 +13,8 @@ The goal is to show the full chain from estimation theory (validated in Python) 
 | Phase | Description | Status |
 |---|---|---|
 | 0 | Repository structure and project plan | Done |
-| 1 | Kalman filter fundamentals in Python  (1D KF, constant velocity model, IMU noise model) | In Progress |
-| 2 | STM32F103 drivers: I2C IMU, UART GPS NMEA parser, fixed-rate sampling, data logging | Planned |
+| 1 | Kalman filter fundamentals in Python  (1D KF, constant velocity model, IMU noise model) | Done |
+| 2 | STM32F103 drivers: I2C IMU, UART GPS NMEA parser, fixed-rate sampling, data logging | In Progress |
 | 3 | Attitude estimation: complementary filter, then EKF (Python, then F401) | Planned |
 | 4 | Loosely coupled INS/GPS EKF (Python on logged data, then embedded) | Planned |
 | 5 | GPS outage scenarios and NEES consistency tests | Planned |
