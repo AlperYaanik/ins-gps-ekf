@@ -60,17 +60,15 @@ void i2c1_init(void)
 
     I2C1 -> CR1 &= ~(1u); //Peripheral Enable 
     I2C1 -> CR2 &= ~(0x3F);  // FREQ[5:0] = 0b001000
-    I2C1 -> CCR &= ~(0xCFFu); // CCR = 40  ->  40 * 1/8MHZ = 5000ns
+   
     I2C1 -> TRISE &= ~(0x3F); // TRISE = FREQ + T_pclk1 = 8 + 1 = 9 
 
-    I2C1 -> CR1 |= (1u); //Peripheral Enable 
+   //CCR/TRISE=9 are writable only while PE= 0 (RM0008)
     I2C1 -> CR2 |= (1u<<3);  // FREQ[5:0] = 0b001000
     I2C1 -> CCR |= (0x28); // CCR = 40  ->  40 * 1/8MHZ = 5000ns
-    I2C1 -> TRISE |= (0x11); // TRISE = FREQ + T_pclk1 = 8 + 1 = 9 
+    I2C1 -> TRISE |= (0x09); // TRISE = FREQ + T_pclk1 = 8 + 1 = 9 
+    I2C1 -> CR1 |= (1u); //Peripheral Enable  
 }
-
-
-
 
 
 
