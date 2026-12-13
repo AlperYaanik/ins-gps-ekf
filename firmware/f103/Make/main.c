@@ -112,6 +112,41 @@ int8_t i2c1_read_reg(uint8_t dev, uint8_t reg, uint8_t *out)
     
 }
 
+int8_t i2c1_read_burst(uint8_t dev, uint8_t reg, uint8_t *buf, uint8_t n)
+   {
+    if(n < 2) {return -1;}
+    I2C1 -> CR1 |= I2C_CR1_ACK;
+    I2C1 -> CR1 |= I2C_CR1_START;
+
+    if(wait_sr1(I2C_SR1_SB)) {return -1;}// READ START (SB)
+    I2C1 -> DR = ((dev << 1) | 0);
+
+    if(wait_sr1(I2C_SR1_ADDR)) {return -1;}// READ ADDR 
+    (void) I2C1 -> SR2;
+   
+    if(wait_sr1(I2C_SR1_TXE)) {return -1;} // READ TXE
+    I2C1 -> DR = (reg);
+    if(wait_sr1(I2C_SR1_BTF)) {return -1;}
+    I2C1 -> CR1 |= I2C_CR1_START;
+    if(wait_sr1(I2C_SR1_SB)) {return -1;} // READ START (SB)
+    I2C1 -> DR = ((dev << 1) | 1);
+    if(wait_sr1(I2C_SR1_ADDR)) {return -1;} // READ ADDR
+    (void) I2C1 -> SR2;
+
+    for(int i=0 ; i<n-1; i++)
+    {
+        if(wait_sr1(I2C_SR1_RXNE)) {return -1;}
+        buf[i] = (I2C1 -> DR);
+    }
+
+    I2C1 -> CR1 &= ~I2C_CR1_ACK;
+    I2C1 -> CR1 |= I2C_CR1_STOP;
+      
+    if(wait_sr1(I2C_SR1_RXNE)) {return -1;}
+    buf[n-1] = (I2C1 -> DR);
+    return 0;
+}
+
 int8_t i2c1_write_reg(uint8_t dev, uint8_t reg, uint8_t val)
 {
     I2C1->CR1 |= I2C_CR1_ACK;
@@ -139,15 +174,49 @@ void SystemInit(void)
 }
 volatile uint8_t g_pwr_before, g_pwr_after;
 volatile int8_t  g_status;
+volatile int16_t g_gx,g_gy,g_gz;
+volatile uint8_t g_whoami_ok, g_wake_ok, g_burst_ok;
+
 
 int main(void)
 {
+    uint8_t tmp;
     uint8_t out;
+    int8_t r;
+    uint8_t buf[6];
     i2c1_init();
-    g_status  = i2c1_read_reg (0x68, 0x6B, (uint8_t *)&g_pwr_before);
+    {
+        r = i2c1_read_reg(0x68, 0x75, &out);
+        if(r==0 && out==0x68)
+        {
+            g_whoami_ok = 1;
+        }
+    }
+    {
+    g_status  = i2c1_read_reg (0x68, 0x6B, &tmp);
+    g_pwr_before = tmp;
     g_status |= i2c1_write_reg(0x68, 0x6B, 0x01);
-    g_status |= i2c1_read_reg (0x68, 0x6B, (uint8_t *)&g_pwr_after);
+    g_status |= i2c1_read_reg (0x68, 0x6B, &tmp);
+    g_pwr_after = tmp;
 
+    if(g_status == 0 && g_pwr_after == 0x01)
+    {
+        g_wake_ok = 1;
+    }
+    }
+
+    for (volatile uint32_t i = 0; i < 400000; i++) { }
+
+    {
+        r = i2c1_read_burst(0x68, 0x43, buf,6);
+        g_gx = (int16_t)((buf[0] << 8) | buf[1]);
+        g_gy = (int16_t)((buf[2] << 8) | buf[3]);
+        g_gz = (int16_t)((buf[4] << 8) | buf[5]);
+        if(r == 0)
+        {
+            g_burst_ok =1;
+        }
+    }
     while (1) {
     }
     
