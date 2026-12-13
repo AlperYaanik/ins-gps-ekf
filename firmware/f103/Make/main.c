@@ -1,5 +1,15 @@
 #include <stdint.h>
 
+#define I2C_CR1_START (1u<<8)
+#define I2C_CR1_STOP  (1u<<9)
+#define I2C_CR1_ACK   (1u<<10)
+#define I2C_SR1_SB    (1u<<0)
+#define I2C_SR1_ADDR  (1u<<1)
+#define I2C_SR1_BTF   (1u<<2)
+#define I2C_SR1_RXNE  (1u<<6)
+#define I2C_SR1_TXE   (1u<<7)
+
+
 typedef struct {
     volatile uint32_t CR; //0x00
     volatile uint32_t CFGR; // 0x04
@@ -42,7 +52,12 @@ typedef struct {
 #define RCC ((RCC_t *)0x40021000u)
 #define I2C1 ((I2C_t *)0x40005400u)
 
-
+static int wait_sr1(uint32_t mask)   // 0 = done, -1 = t
+{
+    uint32_t t = 100000;
+    while (!(I2C1->SR1 & mask)) { if (--t == 0) return -1; }
+    return 0;
+}
 
 void i2c1_init(void)
 {   
@@ -58,28 +73,82 @@ void i2c1_init(void)
     GPIOB->CRL |= (0xFFu<<24); // Configure low level registers, Alternate Function Output Open-Drain CNF1=1 CNF0=1 MODE[0:1] = 1 1
 
 
-    I2C1 -> CR1 &= ~(1u); //Peripheral Enable 
+    I2C1 -> CR1 &= ~(1u); //CCR/TRISE=9 are writable only while PE= 0 (RM0008) 
     I2C1 -> CR2 &= ~(0x3F);  // FREQ[5:0] = 0b001000
-   
     I2C1 -> TRISE &= ~(0x3F); // TRISE = FREQ + T_pclk1 = 8 + 1 = 9 
 
-   //CCR/TRISE=9 are writable only while PE= 0 (RM0008)
+
     I2C1 -> CR2 |= (1u<<3);  // FREQ[5:0] = 0b001000
     I2C1 -> CCR |= (0x28); // CCR = 40  ->  40 * 1/8MHZ = 5000ns
     I2C1 -> TRISE |= (0x09); // TRISE = FREQ + T_pclk1 = 8 + 1 = 9 
     I2C1 -> CR1 |= (1u); //Peripheral Enable  
 }
 
+int8_t i2c1_read_reg(uint8_t dev, uint8_t reg, uint8_t *out)
+{
+    I2C1 -> CR1 |= I2C_CR1_ACK;
+    I2C1 -> CR1 |= I2C_CR1_START;
 
+    if(wait_sr1(I2C_SR1_SB)) {return -1;}// READ START (SB)
+    I2C1 -> DR = ((dev << 1) | 0);
+
+    if(wait_sr1(I2C_SR1_ADDR)) {return -1;}// READ ADDR 
+    (void) I2C1 -> SR2;
+   
+    if(wait_sr1(I2C_SR1_TXE)) {return -1;} // READ TXE
+    I2C1 -> DR = (reg);
+    if(wait_sr1(I2C_SR1_BTF)) {return -1;}
+    I2C1 -> CR1 |= I2C_CR1_START;
+    if(wait_sr1(I2C_SR1_SB)) {return -1;} // READ START (SB)
+    I2C1 -> DR = ((dev << 1) | 1);
+    if(wait_sr1(I2C_SR1_ADDR)) {return -1;} // READ ADDR
+    I2C1 -> CR1 &= ~I2C_CR1_ACK;
+    (void) I2C1 -> SR2;
+    I2C1 -> CR1 |= I2C_CR1_STOP;
+    
+    if(wait_sr1(I2C_SR1_RXNE)) {return -1;}
+    *out= (I2C1 -> DR);
+    return 0;
+    
+}
+
+int8_t i2c1_write_reg(uint8_t dev, uint8_t reg, uint8_t val)
+{
+    I2C1->CR1 |= I2C_CR1_ACK;
+    I2C1->CR1 |= I2C_CR1_START;
+    
+    if(wait_sr1(I2C_SR1_SB)) {return -1;}
+    I2C1 -> DR = ((dev <<1 ) | 0 );
+    if(wait_sr1(I2C_SR1_ADDR)){return -1;}
+    (void) I2C1 -> SR2;
+
+    if(wait_sr1(I2C_SR1_TXE)){return -1;}
+    I2C1 -> DR = (reg);
+    
+    if(wait_sr1(I2C_SR1_TXE)){return -1;}
+    I2C1 -> DR = val;
+    if(wait_sr1(I2C_SR1_BTF)){return -1;}
+    I2C1 -> CR1 |= I2C_CR1_STOP;
+    return 0;
+}
 
 void SystemInit(void)
 {
   
     
 }
+volatile uint8_t g_pwr_before, g_pwr_after;
+volatile int8_t  g_status;
+
 int main(void)
 {
+    uint8_t out;
     i2c1_init();
+    g_status  = i2c1_read_reg (0x68, 0x6B, (uint8_t *)&g_pwr_before);
+    g_status |= i2c1_write_reg(0x68, 0x6B, 0x01);
+    g_status |= i2c1_read_reg (0x68, 0x6B, (uint8_t *)&g_pwr_after);
+
     while (1) {
     }
+    
 }

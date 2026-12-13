@@ -389,7 +389,7 @@ LOAD D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin
                 0x08000000                g_pfnVectors
                 0x0800010c                        . = ALIGN (0x4)
 
-.text           0x0800010c      0x204
+.text           0x0800010c      0x458
                 0x0800010c                        . = ALIGN (0x4)
  *(.text)
  *(.text*)
@@ -401,150 +401,158 @@ LOAD D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin
                 0x0800014c       0x28 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
  .text.frame_dummy
                 0x08000174       0x24 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
+ .text.wait_sr1
+                0x08000198       0x40 main.o
  .text.i2c1_init
-                0x08000198       0xb4 main.o
-                0x08000198                i2c1_init
+                0x080001d8       0xb4 main.o
+                0x080001d8                i2c1_init
+ .text.i2c1_read_reg
+                0x0800028c      0x104 main.o
+                0x0800028c                i2c1_read_reg
+ .text.i2c1_write_reg
+                0x08000390       0xb8 main.o
+                0x08000390                i2c1_write_reg
  .text.SystemInit
-                0x0800024c        0xc main.o
-                0x0800024c                SystemInit
- .text.main     0x08000258        0xc main.o
-                0x08000258                main
+                0x08000448        0xc main.o
+                0x08000448                SystemInit
+ .text.main     0x08000454       0x64 main.o
+                0x08000454                main
  .text.Reset_Handler
-                0x08000264       0x48 startup_stm32f103c8tx.o
-                0x08000264                Reset_Handler
+                0x080004b8       0x48 startup_stm32f103c8tx.o
+                0x080004b8                Reset_Handler
  .text.Default_Handler
-                0x080002ac        0x2 startup_stm32f103c8tx.o
-                0x080002ac                RTC_Alarm_IRQHandler
-                0x080002ac                EXTI2_IRQHandler
-                0x080002ac                DebugMon_Handler
-                0x080002ac                TIM1_CC_IRQHandler
-                0x080002ac                HardFault_Handler
-                0x080002ac                SysTick_Handler
-                0x080002ac                PVD_IRQHandler
-                0x080002ac                PendSV_Handler
-                0x080002ac                NMI_Handler
-                0x080002ac                EXTI3_IRQHandler
-                0x080002ac                EXTI0_IRQHandler
-                0x080002ac                I2C2_EV_IRQHandler
-                0x080002ac                UsageFault_Handler
-                0x080002ac                ADC1_2_IRQHandler
-                0x080002ac                SPI1_IRQHandler
-                0x080002ac                TAMPER_IRQHandler
-                0x080002ac                DMA1_Channel4_IRQHandler
-                0x080002ac                USART3_IRQHandler
-                0x080002ac                RTC_IRQHandler
-                0x080002ac                DMA1_Channel7_IRQHandler
-                0x080002ac                CAN1_RX1_IRQHandler
-                0x080002ac                TIM4_IRQHandler
-                0x080002ac                I2C1_EV_IRQHandler
-                0x080002ac                DMA1_Channel6_IRQHandler
-                0x080002ac                TIM3_IRQHandler
-                0x080002ac                RCC_IRQHandler
-                0x080002ac                TIM1_TRG_COM_IRQHandler
-                0x080002ac                DMA1_Channel1_IRQHandler
-                0x080002ac                Default_Handler
-                0x080002ac                EXTI15_10_IRQHandler
-                0x080002ac                EXTI9_5_IRQHandler
-                0x080002ac                SPI2_IRQHandler
-                0x080002ac                MemManage_Handler
-                0x080002ac                SVC_Handler
-                0x080002ac                DMA1_Channel5_IRQHandler
-                0x080002ac                EXTI4_IRQHandler
-                0x080002ac                USB_LP_CAN1_RX0_IRQHandler
-                0x080002ac                USB_HP_CAN1_TX_IRQHandler
-                0x080002ac                DMA1_Channel3_IRQHandler
-                0x080002ac                TIM1_UP_IRQHandler
-                0x080002ac                WWDG_IRQHandler
-                0x080002ac                TIM2_IRQHandler
-                0x080002ac                TIM1_BRK_IRQHandler
-                0x080002ac                EXTI1_IRQHandler
-                0x080002ac                USART2_IRQHandler
-                0x080002ac                I2C2_ER_IRQHandler
-                0x080002ac                DMA1_Channel2_IRQHandler
-                0x080002ac                CAN1_SCE_IRQHandler
-                0x080002ac                FLASH_IRQHandler
-                0x080002ac                BusFault_Handler
-                0x080002ac                USART1_IRQHandler
-                0x080002ac                I2C1_ER_IRQHandler
-                0x080002ac                USBWakeUp_IRQHandler
- *fill*         0x080002ae        0x2 
+                0x08000500        0x2 startup_stm32f103c8tx.o
+                0x08000500                RTC_Alarm_IRQHandler
+                0x08000500                EXTI2_IRQHandler
+                0x08000500                DebugMon_Handler
+                0x08000500                TIM1_CC_IRQHandler
+                0x08000500                HardFault_Handler
+                0x08000500                SysTick_Handler
+                0x08000500                PVD_IRQHandler
+                0x08000500                PendSV_Handler
+                0x08000500                NMI_Handler
+                0x08000500                EXTI3_IRQHandler
+                0x08000500                EXTI0_IRQHandler
+                0x08000500                I2C2_EV_IRQHandler
+                0x08000500                UsageFault_Handler
+                0x08000500                ADC1_2_IRQHandler
+                0x08000500                SPI1_IRQHandler
+                0x08000500                TAMPER_IRQHandler
+                0x08000500                DMA1_Channel4_IRQHandler
+                0x08000500                USART3_IRQHandler
+                0x08000500                RTC_IRQHandler
+                0x08000500                DMA1_Channel7_IRQHandler
+                0x08000500                CAN1_RX1_IRQHandler
+                0x08000500                TIM4_IRQHandler
+                0x08000500                I2C1_EV_IRQHandler
+                0x08000500                DMA1_Channel6_IRQHandler
+                0x08000500                TIM3_IRQHandler
+                0x08000500                RCC_IRQHandler
+                0x08000500                TIM1_TRG_COM_IRQHandler
+                0x08000500                DMA1_Channel1_IRQHandler
+                0x08000500                Default_Handler
+                0x08000500                EXTI15_10_IRQHandler
+                0x08000500                EXTI9_5_IRQHandler
+                0x08000500                SPI2_IRQHandler
+                0x08000500                MemManage_Handler
+                0x08000500                SVC_Handler
+                0x08000500                DMA1_Channel5_IRQHandler
+                0x08000500                EXTI4_IRQHandler
+                0x08000500                USB_LP_CAN1_RX0_IRQHandler
+                0x08000500                USB_HP_CAN1_TX_IRQHandler
+                0x08000500                DMA1_Channel3_IRQHandler
+                0x08000500                TIM1_UP_IRQHandler
+                0x08000500                WWDG_IRQHandler
+                0x08000500                TIM2_IRQHandler
+                0x08000500                TIM1_BRK_IRQHandler
+                0x08000500                EXTI1_IRQHandler
+                0x08000500                USART2_IRQHandler
+                0x08000500                I2C2_ER_IRQHandler
+                0x08000500                DMA1_Channel2_IRQHandler
+                0x08000500                CAN1_SCE_IRQHandler
+                0x08000500                FLASH_IRQHandler
+                0x08000500                BusFault_Handler
+                0x08000500                USART1_IRQHandler
+                0x08000500                I2C1_ER_IRQHandler
+                0x08000500                USBWakeUp_IRQHandler
+ *fill*         0x08000502        0x2 
  .text.__libc_init_array
-                0x080002b0       0x48 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
-                0x080002b0                __libc_init_array
+                0x08000504       0x48 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
+                0x08000504                __libc_init_array
  *(.glue_7)
- .glue_7        0x080002f8        0x0 linker stubs
+ .glue_7        0x0800054c        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x080002f8        0x0 linker stubs
+ .glue_7t       0x0800054c        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x080002f8        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
+ .eh_frame      0x0800054c        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
  *(.init)
- .init          0x080002f8        0x4 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crti.o
-                0x080002f8                _init
- .init          0x080002fc        0x8 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtn.o
+ .init          0x0800054c        0x4 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crti.o
+                0x0800054c                _init
+ .init          0x08000550        0x8 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtn.o
  *(.fini)
- .fini          0x08000304        0x4 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crti.o
-                0x08000304                _fini
- .fini          0x08000308        0x8 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtn.o
-                0x08000310                        . = ALIGN (0x4)
-                0x08000310                        _etext = .
+ .fini          0x08000558        0x4 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crti.o
+                0x08000558                _fini
+ .fini          0x0800055c        0x8 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtn.o
+                0x08000564                        . = ALIGN (0x4)
+                0x08000564                        _etext = .
 
-.vfp11_veneer   0x08000310        0x0
- .vfp11_veneer  0x08000310        0x0 linker stubs
+.vfp11_veneer   0x08000564        0x0
+ .vfp11_veneer  0x08000564        0x0 linker stubs
 
-.v4_bx          0x08000310        0x0
- .v4_bx         0x08000310        0x0 linker stubs
+.v4_bx          0x08000564        0x0
+ .v4_bx         0x08000564        0x0 linker stubs
 
-.iplt           0x08000310        0x0
- .iplt          0x08000310        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
+.iplt           0x08000564        0x0
+ .iplt          0x08000564        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
 
-.rodata         0x08000310        0x0
-                0x08000310                        . = ALIGN (0x4)
+.rodata         0x08000564        0x0
+                0x08000564                        . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
-                0x08000310                        . = ALIGN (0x4)
+                0x08000564                        . = ALIGN (0x4)
 
-.ARM.extab      0x08000310        0x0
-                0x08000310                        . = ALIGN (0x4)
+.ARM.extab      0x08000564        0x0
+                0x08000564                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08000310                        . = ALIGN (0x4)
+                0x08000564                        . = ALIGN (0x4)
 
-.ARM            0x08000310        0x0
-                0x08000310                        . = ALIGN (0x4)
-                0x08000310                        __exidx_start = .
+.ARM            0x08000564        0x0
+                0x08000564                        . = ALIGN (0x4)
+                0x08000564                        __exidx_start = .
  *(.ARM.exidx*)
-                0x08000310                        __exidx_end = .
-                0x08000310                        . = ALIGN (0x4)
+                0x08000564                        __exidx_end = .
+                0x08000564                        . = ALIGN (0x4)
 
-.preinit_array  0x08000310        0x0
-                0x08000310                        . = ALIGN (0x4)
-                0x08000310                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08000564        0x0
+                0x08000564                        . = ALIGN (0x4)
+                0x08000564                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x08000310                        PROVIDE (__preinit_array_end = .)
-                0x08000310                        . = ALIGN (0x4)
+                0x08000564                        PROVIDE (__preinit_array_end = .)
+                0x08000564                        . = ALIGN (0x4)
 
-.init_array     0x08000310        0x4
-                0x08000310                        . = ALIGN (0x4)
-                0x08000310                        PROVIDE (__init_array_start = .)
+.init_array     0x08000564        0x4
+                0x08000564                        . = ALIGN (0x4)
+                0x08000564                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08000310        0x4 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
-                0x08000314                        PROVIDE (__init_array_end = .)
-                0x08000314                        . = ALIGN (0x4)
+ .init_array    0x08000564        0x4 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
+                0x08000568                        PROVIDE (__init_array_end = .)
+                0x08000568                        . = ALIGN (0x4)
 
-.fini_array     0x08000314        0x4
-                0x08000314                        . = ALIGN (0x4)
+.fini_array     0x08000568        0x4
+                0x08000568                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08000314        0x4 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
+ .fini_array    0x08000568        0x4 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08000318                        . = ALIGN (0x4)
-                0x08000318                        _sidata = LOADADDR (.data)
+                0x0800056c                        . = ALIGN (0x4)
+                0x0800056c                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x08000318        0x0
- .rel.iplt      0x08000318        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
+.rel.dyn        0x0800056c        0x0
+ .rel.iplt      0x0800056c        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
 
-.data           0x20000000        0x0 load address 0x08000318
+.data           0x20000000        0x0 load address 0x0800056c
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -555,17 +563,17 @@ LOAD D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin
                 0x20000000                        _edata = .
 
 .tm_clone_table
-                0x20000000        0x0 load address 0x08000318
+                0x20000000        0x0 load address 0x0800056c
  .tm_clone_table
                 0x20000000        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
  .tm_clone_table
                 0x20000000        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtend.o
 
-.igot.plt       0x20000000        0x0 load address 0x08000318
+.igot.plt       0x20000000        0x0 load address 0x0800056c
  .igot.plt      0x20000000        0x0 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
                 0x20000000                        . = ALIGN (0x4)
 
-.bss            0x20000000       0x1c load address 0x08000318
+.bss            0x20000000       0x20 load address 0x0800056c
                 0x20000000                        _sbss = .
                 0x20000000                        __bss_start__ = _sbss
  *(.bss)
@@ -574,15 +582,23 @@ LOAD D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin
                 0x20000000        0x1 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
  *fill*         0x20000001        0x3 
  .bss.object.0  0x20000004       0x18 D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp/crtbegin.o
+ .bss.g_pwr_before
+                0x2000001c        0x1 main.o
+                0x2000001c                g_pwr_before
+ .bss.g_pwr_after
+                0x2000001d        0x1 main.o
+                0x2000001d                g_pwr_after
+ .bss.g_status  0x2000001e        0x1 main.o
+                0x2000001e                g_status
  *(COMMON)
-                0x2000001c                        . = ALIGN (0x4)
-                0x2000001c                        _ebss = .
-                0x2000001c                        __bss_end__ = _ebss
+                0x20000020                        . = ALIGN (0x4)
+ *fill*         0x2000001f        0x1 
+                0x20000020                        _ebss = .
+                0x20000020                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x2000001c      0x604 load address 0x08000318
+                0x20000020      0x600 load address 0x0800056c
                 0x20000020                        . = ALIGN (0x8)
- *fill*         0x2000001c        0x4 
                 0x20000020                        PROVIDE (end = .)
                 [!provide]                        PROVIDE (_end = .)
                 0x20000220                        . = (. + _Min_Heap_Size)
@@ -619,44 +635,44 @@ LOAD D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin
 LOAD D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a
 LOAD D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7-m/nofp\libgcc.a
 
-.debug_info     0x00000000      0x263
- .debug_info    0x00000000      0x233 main.o
- .debug_info    0x00000233       0x30 startup_stm32f103c8tx.o
+.debug_info     0x00000000      0x3a1
+ .debug_info    0x00000000      0x371 main.o
+ .debug_info    0x00000371       0x30 startup_stm32f103c8tx.o
 
-.debug_abbrev   0x00000000       0xd7
- .debug_abbrev  0x00000000       0xb3 main.o
- .debug_abbrev  0x000000b3       0x24 startup_stm32f103c8tx.o
+.debug_abbrev   0x00000000      0x153
+ .debug_abbrev  0x00000000      0x12f main.o
+ .debug_abbrev  0x0000012f       0x24 startup_stm32f103c8tx.o
 
-.debug_aranges  0x00000000       0x58
+.debug_aranges  0x00000000       0x70
  .debug_aranges
-                0x00000000       0x30 main.o
+                0x00000000       0x48 main.o
  .debug_aranges
-                0x00000030       0x28 startup_stm32f103c8tx.o
+                0x00000048       0x28 startup_stm32f103c8tx.o
 
 .debug_rnglists
-                0x00000000       0x39
+                0x00000000       0x4d
  .debug_rnglists
-                0x00000000       0x20 main.o
+                0x00000000       0x34 main.o
  .debug_rnglists
-                0x00000020       0x19 startup_stm32f103c8tx.o
+                0x00000034       0x19 startup_stm32f103c8tx.o
 
-.debug_line     0x00000000      0x211
- .debug_line    0x00000000      0x19d main.o
- .debug_line    0x0000019d       0x74 startup_stm32f103c8tx.o
+.debug_line     0x00000000      0x40c
+ .debug_line    0x00000000      0x398 main.o
+ .debug_line    0x00000398       0x74 startup_stm32f103c8tx.o
 
-.debug_str      0x00000000      0x230
- .debug_str     0x00000000      0x230 main.o
-                                0x1ea (size before relaxing)
- .debug_str     0x00000230        0x0 startup_stm32f103c8tx.o
+.debug_str      0x00000000      0x290
+ .debug_str     0x00000000      0x290 main.o
+                                0x259 (size before relaxing)
+ .debug_str     0x00000290        0x0 startup_stm32f103c8tx.o
                                  0x83 (size before relaxing)
 
 .comment        0x00000000       0x45
  .comment       0x00000000       0x45 main.o
                                  0x46 (size before relaxing)
 
-.debug_frame    0x00000000       0x98
- .debug_frame   0x00000000       0x6c main.o
- .debug_frame   0x0000006c       0x2c D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
+.debug_frame    0x00000000      0x108
+ .debug_frame   0x00000000       0xdc main.o
+ .debug_frame   0x000000dc       0x2c D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
 
 .debug_line_str
                 0x00000000       0x67
