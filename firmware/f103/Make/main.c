@@ -47,10 +47,32 @@ typedef struct {
     volatile uint32_t TRISE; // 0x20
 } I2C_t;
 
+typedef struct{
+    volatile uint32_t SR;
+    volatile uint32_t DR;
+    volatile uint32_t BRR;
+    volatile uint32_t CR1;
+    volatile uint32_t CR2;
+    volatile uint32_t CR3;
+    volatile uint32_t GTPR;
+
+}  USART_t;
+
+typedef struct {
+    volatile uint32_t CTRL;
+    volatile uint32_t LOAD;
+    volatile uint32_t VAL;
+    volatile uint32_t CALIB;
+} STK_t;
+
+#define GPIOA ((GPIO_t *)0x40010800u)
 #define GPIOB ((GPIO_t *)0x40010C00u)
 #define GPIOC ((GPIO_t *)0x40011000u)
 #define RCC ((RCC_t *)0x40021000u)
 #define I2C1 ((I2C_t *)0x40005400u)
+#define USART1 ((USART_t *)0x40013800u)
+#define STK ((STK_t *)0xE000E010u)
+
 
 static int wait_sr1(uint32_t mask)   // 0 = done, -1 = t
 {
@@ -58,6 +80,25 @@ static int wait_sr1(uint32_t mask)   // 0 = done, -1 = t
     while (!(I2C1->SR1 & mask)) { if (--t == 0) return -1; }
     return 0;
 }
+static int usart1_wait_sr(uint32_t mask)
+{
+    uint32_t t = 100000;
+    while(!(USART1->SR & mask)) { if(--t == 0) return -1;}
+    return 0;
+}
+
+void systick_init(void)
+{
+    STK->CTRL = ((1<<2)| 1);
+    (void)STK->CTRL;
+}
+
+void systick_100hz(void)
+{
+    STK->VAL = 0u;
+    STK->LOAD = 79999u;// 100 HZ = 8 *10^6 (N) -> N-1 = 8 * 10^4 -1  = 79999
+}
+
 
 void i2c1_init(void)
 {   
@@ -167,6 +208,52 @@ int8_t i2c1_write_reg(uint8_t dev, uint8_t reg, uint8_t val)
     return 0;
 }
 
+void usart1_init(void)
+{
+    RCC->APB2ENR |= ((1u<<14)|(1u<<2));
+
+    GPIOA->CRH &= ~(1u<<6);
+    GPIOA->CRH |= ((1u<<5) | (1u<<4) | (1u<<7));
+
+
+    USART1->CR1 = (1u<<13); //UE bit
+    USART1->CR2 = (0);
+    USART1->CR3 = (0);  //(1<<7);
+    USART1->BRR = 0x45; // 8 000 000 / (16 * 115200)  = 4.3403 = 4 + 16*0.3403 = 4 + 5.4 ~= 4 + 5 -> 8e6/ (16 * 4.3125) = 115942 hata = 115942/115200 * 100 
+    USART1->CR1 |= (1u<<3); //TE bit
+}
+
+void usart1_putc(char c)
+{
+    if(usart1_wait_sr(1u<<7)){return;}
+    USART1->DR = (uint32_t)(uint8_t)c;
+}
+
+void usart1_put_i32(int32_t v)
+{
+    char buf[11];
+    int n=0;
+    uint32_t u;
+
+    if(v<0){ usart1_putc('-'); u = (uint32_t)(-v); }
+    else {u = (uint32_t)v;}
+
+    if(u==0){usart1_putc('0'); return;}
+
+    while(u>0){
+        buf[n++]= (char)('0'+ (u%10));
+        u/=10;
+    }
+    while(n>0) {usart1_putc(buf[--n]);}
+}
+
+void usart1_gyro(int32_t gx, int32_t gy, int32_t gz)
+{
+   usart1_put_i32(gx); usart1_putc(',');
+   usart1_put_i32(gy); usart1_putc(',');
+   usart1_put_i32(gz); usart1_putc('\n');
+}
+
 void SystemInit(void)
 {
   
@@ -174,7 +261,7 @@ void SystemInit(void)
 }
 volatile uint8_t g_pwr_before, g_pwr_after;
 volatile int8_t  g_status;
-volatile int16_t g_gx,g_gy,g_gz;
+volatile int32_t g_gx,g_gy,g_gz;
 volatile uint8_t g_whoami_ok, g_wake_ok, g_burst_ok;
 
 
@@ -184,7 +271,10 @@ int main(void)
     uint8_t out;
     int8_t r;
     uint8_t buf[6];
+    systick_100hz();
+    systick_init();
     i2c1_init();
+    usart1_init();
     {
         r = i2c1_read_reg(0x68, 0x75, &out);
         if(r==0 && out==0x68)
@@ -217,7 +307,20 @@ int main(void)
             g_burst_ok =1;
         }
     }
+
     while (1) {
+         while(!(STK->CTRL & (1u<<16))){}
+
+        r = i2c1_read_burst(0x68, 0x43, buf,6);
+        g_gx = (int16_t)((buf[0] << 8) | buf[1]);
+        g_gy = (int16_t)((buf[2] << 8) | buf[3]);
+        g_gz = (int16_t)((buf[4] << 8) | buf[5]);
+        if(r == 0)
+        {
+            g_burst_ok =1;
+        }
+
+         usart1_gyro(g_gx,g_gy,g_gz);
     }
     
 }
